@@ -340,7 +340,7 @@ cohomologyByExtensions = (opts, p, X, F, bound) -> (
     else maxdeg  + 1 - w - bound;
     --
     output := null;
-    -- We need a homogeneous S-ideal Bp whic is concentrated in degrees at least j
+    -- We need a homogeneous S-ideal Bp which is concentrated in degrees at least j
     -- and that contains a power of the irrelevant ideal (x_0,...,x_(n-1)).
     -- The following seems like the best choice for efficiency:
     H := if j <= 0
@@ -720,7 +720,7 @@ globalHomSectionBasis = M -> M.cache#(symbol globalHomSectionBasis, M) ??= basis
 Ext(ZZ, SheafOfRings,  SumOfTwists) := Module => opts -> (m, O, S) -> Ext^m(O^1, S, opts)
 Ext(ZZ, CoherentSheaf, SumOfTwists) := Module => opts -> (m, F, S) -> (
     (G, bound) := (S#0, S#1#0); -- Here G should be a coherent sheaf.
-    -- TODO: turn this into a hook prehaps?
+    -- TODO: turn this into a hook perhaps?
     if F.cache.?BaseTwist or G.cache.?BaseTwist then ( -- Here F or G was defined as a twist of another sheaf,
 	-- say F = F0(c) and G = G0(d). We reduce to the calculation for F0 and G0, to take advantage of caching.
 	(F0, twistF) := if F.cache.?BaseTwist then F.cache.BaseTwist else (F, {0});
